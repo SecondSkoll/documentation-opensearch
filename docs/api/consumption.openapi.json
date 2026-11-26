@@ -1,0 +1,278 @@
+{
+  "info": {
+    "description": "Prototype consumption search API. The static origin allowlist is enforced on every /v1/search request (preflight and actual), /healthz is live, and every validated /v1/search request returns 501 because search execution is not implemented.",
+    "title": "Documentation search \u2014 Consumption API (prototype)",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Healthz Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Healthz"
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "operationId": "search_v1_search_get",
+        "parameters": [
+          {
+            "description": "search text: 1-256 characters, no `*`, and not starting with `{` or `[` after leading whitespace \u2014 otherwise 422",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "calling project slug; anything not matching the pattern is 422",
+            "in": "query",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "version slug of the calling project; anything not matching the pattern is 422",
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "a single HTTPS origin on the deployment allowlist",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Currently any supplied string is accepted, including empty or malformed selector values; no selector validation is performed. Every validated request returns 501: the detail names search execution when scope is absent, empty or `version`, and wider scopes for any other value. The selector grammar in the reference documentation is planned, not enforced.",
+            "in": "query",
+            "name": "scope",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "origin not allowed \u2014 missing, duplicated, malformed or unlisted Origin; checked before query parameters",
+            "headers": {
+              "Vary": {
+                "description": "the response depends on the request Origin",
+                "schema": {
+                  "enum": [
+                    "Origin"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "invalid search parameters",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "echoes the accepted origin; never `*`",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "the response depends on the request Origin",
+                "schema": {
+                  "enum": [
+                    "Origin"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "not implemented: `search execution not implemented in this prototype` when scope is absent, empty or `version`; `wider search scopes are not implemented in this prototype` for any other scope value",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "echoes the accepted origin; never `*`",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "the response depends on the request Origin",
+                "schema": {
+                  "enum": [
+                    "Origin"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search"
+      },
+      "options": {
+        "operationId": "search_preflight_v1_search_options",
+        "parameters": [
+          {
+            "description": "a single HTTPS origin on the deployment allowlist",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "preflight accepted: empty body; the CORS headers echo only the accepted origin",
+            "headers": {
+              "Access-Control-Allow-Headers": {
+                "description": "the accepted request headers",
+                "schema": {
+                  "enum": [
+                    "content-type"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "description": "the methods allowed on /v1/search",
+                "schema": {
+                  "enum": [
+                    "GET, OPTIONS"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Origin": {
+                "description": "echoes the accepted origin; never `*`",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "the response depends on the request Origin",
+                "schema": {
+                  "enum": [
+                    "Origin"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "origin not allowed \u2014 missing, duplicated, malformed or unlisted Origin; checked before query parameters",
+            "headers": {
+              "Vary": {
+                "description": "the response depends on the request Origin",
+                "schema": {
+                  "enum": [
+                    "Origin"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search Preflight"
+      }
+    }
+  }
+}

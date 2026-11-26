@@ -1,0 +1,6 @@
+# Workload (rock image) dependencies only: the FastAPI service defined in
+# app/publication_app.py. These are installed by the `deps` part in
+# rockcraft.yaml into the image virtualenv; the charm does not use them.
+# No database driver or HTTP client: every endpoint is a 501 stub.
+fastapi
+uvicorn

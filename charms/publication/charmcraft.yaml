@@ -1,0 +1,65 @@
+# Publication prototype charm.
+#
+# Classic sidecar Kubernetes charm (charmcraft.yaml v2: metadata, actions and
+# build configuration in one file). The workload image is packed separately
+# with rockcraft.yaml in this directory and wired to the charm through the
+# `publication-image` oci-image resource.
+#
+# Prototype scope: no config options, relations or secrets exist. Every
+# /v1/publication/* endpoint answers 501 and the remove/restore Juju actions
+# always fail without changing state.
+name: publication
+summary: Prototype publication charm; API endpoints and actions are 501 stubs
+description: |
+  Prototype sidecar charm for the Publication service specified in
+  docs/publication.md. The workload serves /healthz and explicit 501 stubs
+  under /v1/publication/ for the token exchange and release operations, each
+  naming the section of docs/publication.md that specifies the real
+  behaviour. The remove and restore Juju actions are declared for operator
+  use but always fail honestly in this prototype: no state is changed and no
+  results are fabricated. No ingestion, catalog or ingress integrations
+  exist.
+type: charm
+base: ubuntu@24.04
+platforms:
+  amd64:
+
+parts:
+  charm:
+    plugin: charm
+
+containers:
+  publication-api:
+    resource: publication-image
+
+resources:
+  publication-image:
+    type: oci-image
+    description: |
+      OCI image of the publication API workload, packed with rockcraft from
+      the rockcraft.yaml next to this file.
+
+actions:
+  remove:
+    description: |
+      Hide <project>/<version> from search and queue it for deletion
+      (docs/publication.md, operator-only version cleanup). Not implemented
+      in this prototype: the action always fails and changes no state.
+    params:
+      target:
+        type: string
+        description: "<project>/<version> of the release to remove"
+    required: [target]
+    additionalProperties: false
+  restore:
+    description: |
+      Cancel a pending deletion and re-enable the retained verified release
+      for <project>/<version> (docs/publication.md, operator-only version
+      cleanup). Not implemented in this prototype: the action always fails
+      and changes no state.
+    params:
+      target:
+        type: string
+        description: "<project>/<version> of the release to restore"
+    required: [target]
+    additionalProperties: false

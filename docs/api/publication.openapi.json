@@ -1,0 +1,295 @@
+{
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Prototype publication API. /healthz is live; all six /v1/publication/* operations are 501 stubs naming the docs/publication.md section that specifies the real behaviour, and operator-only cleanup (remove/restore) is exposed as Juju actions on the deployed publisher charm, not HTTP.",
+    "title": "Documentation search \u2014 Publication API (prototype)",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Healthz Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Healthz"
+      }
+    },
+    "/v1/publication/releases/begin": {
+      "post": {
+        "operationId": "releases_begin_v1_publication_releases_begin_post",
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Begin is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Releases Begin"
+      }
+    },
+    "/v1/publication/releases/{release_id}": {
+      "get": {
+        "operationId": "inspect_v1_publication_releases__release_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Inspect is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Inspect"
+      }
+    },
+    "/v1/publication/releases/{release_id}/activate": {
+      "post": {
+        "operationId": "activate_v1_publication_releases__release_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Activate is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Activate"
+      }
+    },
+    "/v1/publication/releases/{release_id}/batches": {
+      "post": {
+        "operationId": "upload_batch_v1_publication_releases__release_id__batches_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Upload batch is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Upload Batch"
+      }
+    },
+    "/v1/publication/releases/{release_id}/seal": {
+      "post": {
+        "operationId": "seal_v1_publication_releases__release_id__seal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "release_id",
+            "required": true,
+            "schema": {
+              "title": "Release Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Seal and verify is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Seal"
+      }
+    },
+    "/v1/publication/token/exchange": {
+      "post": {
+        "operationId": "token_exchange_v1_publication_token_exchange_post",
+        "responses": {
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "token exchange is not implemented in this prototype; the detail names the docs/publication.md section specifying the real behaviour"
+          }
+        },
+        "summary": "Token Exchange"
+      }
+    }
+  }
+}

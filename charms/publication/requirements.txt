@@ -1,0 +1,4 @@
+# Charm runtime (ops) dependencies only. The workload's own dependencies
+# (fastapi, uvicorn) live in requirements-app.txt and are installed into the
+# rock image by rockcraft.yaml, never into the charm.
+ops

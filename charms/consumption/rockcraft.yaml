@@ -1,0 +1,51 @@
+# UNVALIDATED — rockcraft unavailable in authoring container.
+#
+# This file was never packed: `rockcraft pack` and any image push were not
+# executed in the authoring environment. Two details are inferred from the
+# documented Rockcraft python plugin behaviour (it creates a virtualenv at the
+# part's install root, which is primed to the image root, and requires an
+# explicit `python-requirements` list plus the `python3-venv` stage package):
+#
+#   1. the workload interpreter is the virtualenv python at /bin/python3
+#      (never /usr/bin/python3, which is the bare stage-packages interpreter
+#      without fastapi/uvicorn);
+#   2. `working-dir: /app` puts search_app.py on the module path of
+#      `python -m uvicorn`.
+#
+# Both are statically asserted in tests/static/test_packaging_contracts.py
+# and byte-matched against the Pebble command in src/charm.py, but remain
+# unvalidated until a real pack runs on a Juju-enabled machine.
+name: consumption
+base: ubuntu@24.04
+version: "0.1.0"
+summary: Prototype Consumption search API workload image
+description: |
+  FastAPI workload image for the Consumption prototype charm. Installs the
+  workload's Python dependencies (fastapi, uvicorn) into a virtualenv at the
+  image root and dumps the application code under /app. Search execution is
+  not implemented: /v1/search returns 501.
+platforms:
+  amd64:
+
+run-user: _daemon_
+
+parts:
+  deps:
+    plugin: python
+    source: .
+    python-requirements:
+      - requirements-app.txt
+    stage-packages:
+      - python3-venv
+  app-code:
+    plugin: dump
+    source: app/
+    organize:
+      search_app.py: app/search_app.py
+
+services:
+  search-api:
+    override: replace
+    startup: enabled
+    command: /bin/python3 -m uvicorn search_app:app --host 0.0.0.0 --port 8000
+    working-dir: /app

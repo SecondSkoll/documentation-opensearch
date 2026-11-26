@@ -60,3 +60,5 @@ sequenceDiagram
 ```
 
 Do not hold a database transaction open across an OpenSearch write. A crash between write and receipt is recovered by replaying the same batch; a lost activation response is recovered by inspecting the operation ID, not blindly advancing the generation. On uncertain verification leave the candidate invisible. Reject a stale activation after retirement even if its old token or batch receipts are still valid.
+
+API reference (current status and OpenAPI spec): [Publication API](publication-api.md)

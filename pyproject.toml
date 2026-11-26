@@ -1,0 +1,31 @@
+[project]
+name = "documentation-opensearch"
+version = "0.1.0"
+description = "Prototype charms and workload images for documentation search (consumption + publication)."
+requires-python = ">=3.12"
+dependencies = [
+    "ops[testing]>=3.10.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests requiring a Juju-enabled machine; not run in the authoring container",
+]
+addopts = "-m 'not integration' --strict-markers --import-mode=importlib"
+
+[tool.ruff]
+line-length = 99
+
+[dependency-groups]
+dev = [
+    "fastapi>=0.165.0",
+    "httpx>=0.28.1",
+    "jsonschema>=4.18",
+    "openapi-spec-validator>=0.9",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.4",
+    "ruff>=0.17.6",
+]

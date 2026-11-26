@@ -1,0 +1,21 @@
+# Inert placeholder workflow: manual trigger only, no side effects.
+# Intended future steps (TODO, not executed by this placeholder):
+#   rockcraft pack (charms/consumption, charms/publication)
+#   push the packed rocks to a registry reachable from the cluster
+#   charmcraft pack (charms/consumption, charms/publication)
+# No artifacts are produced or uploaded by this placeholder.
+name: Build (placeholder)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Describe future build steps (placeholder)
+        run: |
+          echo "TODO: rockcraft pack in charms/consumption and charms/publication"
+          echo "TODO: push both packed rocks to a registry reachable from the cluster"
+          echo "TODO: charmcraft pack in both charm directories"
+          echo "Placeholder only: nothing is built by this workflow."

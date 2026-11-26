@@ -1,0 +1,18 @@
+# Inert placeholder workflow: manual trigger only, no side effects.
+# Intended future steps (TODO, not executed by this placeholder):
+#   charmcraft login / upload / release to Charmhub
+# No credentials are configured and nothing is published by this placeholder.
+name: Publish (placeholder)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Describe future publish steps (placeholder)
+        run: |
+          echo "TODO: charmcraft login and charmcraft upload to Charmhub"
+          echo "TODO: release the charm revisions to a channel"
+          echo "Placeholder only: nothing is published by this workflow."

@@ -1,0 +1,5 @@
+# Workload (rock image) dependencies only: the FastAPI service defined in
+# app/search_app.py. These are installed by the `deps` part in rockcraft.yaml
+# into the image virtualenv; the charm does not use them.
+fastapi
+uvicorn

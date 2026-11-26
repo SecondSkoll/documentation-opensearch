@@ -1,0 +1,52 @@
+# Consumption prototype charm.
+#
+# Classic sidecar Kubernetes charm (charmcraft.yaml v2: metadata, config and
+# build configuration in one file). The workload image is packed separately
+# with rockcraft.yaml in this directory and wired to the charm through the
+# `search-api-image` oci-image resource.
+#
+# Prototype scope: no backend (OpenSearch/PostgreSQL) or ingress relations
+# and no secret options exist. The workload only implements the origin
+# allowlist contract and /healthz; /v1/search answers 501.
+name: consumption
+summary: Prototype shared search API charm; search execution is a 501 stub
+description: |
+  Prototype sidecar charm for the Consumption shared search API specified in
+  docs/consumption.md. The workload is a FastAPI service that enforces the
+  static search-origin allowlist on preflight and actual requests and serves
+  /healthz. Search execution is not implemented: every validated /v1/search
+  request returns 501, and the unit reports a maintenance status saying so.
+  No backend or ingress integrations exist in this prototype.
+type: charm
+base: ubuntu@24.04
+platforms:
+  amd64:
+
+parts:
+  charm:
+    plugin: charm
+
+containers:
+  search-api:
+    resource: search-api-image
+
+resources:
+  search-api-image:
+    type: oci-image
+    description: |
+      OCI image of the consumption search API workload, packed with rockcraft
+      from the rockcraft.yaml next to this file.
+
+config:
+  options:
+    search-origin-domains:
+      type: string
+      default: ""
+      description: |
+        Comma-separated allowlist of bare lowercase hostnames, for example
+        "canonical.com,ubuntu.com,snapcraft.io". Each entry permits HTTPS on
+        the default port for the apex domain and its subdomains, on both
+        preflight and actual requests. An entry must be a bare hostname: no
+        scheme, port, path, wildcard or whitespace. An invalid entry blocks
+        the charm and switches the workload to an empty, deny-all allowlist
+        until the config is fixed. An empty value denies every origin.
