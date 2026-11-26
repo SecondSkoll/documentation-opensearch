@@ -1,5 +1,6 @@
 # --- PoC artifacts ---
 .env
+.env.provision-pending
 *.tfstate
 *.tfstate.backup
 .terraform/
@@ -14,3 +15,20 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# --- Rework: build outputs and user data protection ---
+# Tooling never deletes or overwrites these; they are listed here so that
+# they never enter git (user data protection, plan §5.7).
+docs/_build/
+_build/
+releases/
+.release-state/
+
+# --- Workshop ---
+.workshop/
+.workshop*
+.key
+.opencode/
